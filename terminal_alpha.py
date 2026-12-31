@@ -1,10 +1,10 @@
 #import the stuff
-#quote of the update: "requests is so hard to work with"
+#quote of the update: "check out the far lands!"
 #todo: add to todos.txt
 import select
 import psutil
 import sys
-from microapps import calculator_microapp, randomnumber_microapp, astronomy_calculator, password_generator
+from microapps import calculator_microapp, randomnumber_microapp, astronomy_calculator, password_generator, noise_gen
 import os
 import random
 import json
@@ -19,7 +19,7 @@ temp3 = ""
 text = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!£$%^&*()-_+=[];:'@#~/?.>,<`¬"
 folder = os.path.expanduser("~/Documents/pyggylogs")
 os.makedirs(folder, exist_ok=True)
-vers = "alpha_0.35"
+vers = "alpha_0.36"
 blue = "\033[38;2;55;118;171m"
 yellow = "\033[38;2;255;212;59m"
 white = "\033[0m"
@@ -200,6 +200,7 @@ while True:
               print("Random Number Generator (rng)")
               print("Astronomy Calculator")
               print("Random Password Generator (rpg)")
+              print("Noise Generator (noisegen)")
         except IndexError:
             for filename in filesys:
                 print(filename)
@@ -241,6 +242,28 @@ while True:
                 astronomy_calculator.astro_calculator()
             elif MATR.lower() == "rpg":
                 password_generator.password_generator()
+            elif MATR.lower() == "noisegen":
+                #WHY ARE THE FAR LANDS HERE IN STRETCHED TERRAIN?????
+                try:
+                    if cmd[3] == "--override-seed-limit":
+                        overlim = True
+                except IndexError:
+                    overlim = False
+                try:
+                    seed = int(cmd[2])
+                except IndexError:
+                    seed = random.randint(1,2550)
+                except ValueError:
+                    print("Seed was not an integer")
+                if seed < 2550 or overlim:
+                    noise_gen.generate(seed, 0)
+                    for i in range(128):
+                        print("-", end="")
+                    print("\nUsed seed ", seed)
+                    print("Format it using run noisegen <seed> if you want to use the seed")
+                else:
+                    print("Seed must be under 2550 or end the command with --overide-seed-limit")
+                    print("WARNING: overriding the seed limit can lead to unexpected results such as stretched terrain seeds or crashing PyggybackOS")
             else:
                 print(f"Unkown microapp: {MATR}")
         except IndexError:

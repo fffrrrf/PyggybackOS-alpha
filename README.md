@@ -14,7 +14,7 @@ IMPORTANT!!!!!!!!!!!!!!!!!!!!!
 the microapps are not seperate applications, they are connected to the terminal_alpha.py.
 do not remove them from the directory or the whole thing could break!!!
 SUPER MORE IMPORTANT!!!!!!!!!!!!!!!!!!!!
-requires 13 modules:
+requires 14 modules:
 psutil
 sys
 random
@@ -28,5 +28,6 @@ astropy.units
 astroquery.simbad
 json
 platform
+noise
 
 anyway ima expand this soon cos its not super detailed
