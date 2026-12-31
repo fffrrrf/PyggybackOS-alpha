@@ -1,5 +1,4 @@
-1. Temperature for the noise generator to make biomes
-2. Humidity for the noise generator to make more biome variety
-3. Forest cover for the noise generator to make even more biome variety
-4. Commands that use time
-5. Add directories
+1. Humidity for the noise generator to make more biome variety
+2. Forest cover for the noise generator to make even more biome variety
+3. Commands that use time
+4. Add directories

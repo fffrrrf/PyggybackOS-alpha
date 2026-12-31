@@ -19,7 +19,7 @@ temp3 = ""
 text = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!£$%^&*()-_+=[];:'@#~/?.>,<`¬"
 folder = os.path.expanduser("~/Documents/pyggylogs")
 os.makedirs(folder, exist_ok=True)
-vers = "alpha_0.36"
+vers = "alpha_0.36_1"
 blue = "\033[38;2;55;118;171m"
 yellow = "\033[38;2;255;212;59m"
 white = "\033[0m"
@@ -255,11 +255,13 @@ while True:
                     seed = random.randint(1,2550)
                 except ValueError:
                     print("Seed was not an integer")
+                tempseed = random.randint(1,2550)
                 if seed < 2550 or overlim:
-                    noise_gen.generate(seed, 0)
+                    noise_gen.generate(seed, 0, tempseed)
                     for i in range(128):
                         print("-", end="")
                     print("\nUsed seed ", seed)
+                    print("Used temperature seed ", tempseed)
                     print("Format it using run noisegen <seed> if you want to use the seed")
                 else:
                     print("Seed must be under 2550 or end the command with --overide-seed-limit")
