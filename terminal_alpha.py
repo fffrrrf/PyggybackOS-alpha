@@ -19,7 +19,7 @@ temp3 = ""
 text = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!£$%^&*()-_+=[];:'@#~/?.>,<`¬"
 folder = os.path.expanduser("~/Documents/pyggylogs")
 os.makedirs(folder, exist_ok=True)
-vers = "alpha_0.36_2"
+vers = "alpha_0.36_3"
 blue = "\033[38;2;55;118;171m"
 yellow = "\033[38;2;255;212;59m"
 white = "\033[0m"
@@ -257,16 +257,18 @@ while True:
                     print("Seed was not an integer")
                 tempseed = random.randint(1,2550)
                 othertempseed = random.randint(1,2550)
-                if seed < 2550 or overlim:
-                    gen = 64
+                if seed < 2550 and seed > 0 or overlim:
+                    gen = 48
                     noise_gen.generate(seed, gen, tempseed, othertempseed)
                     for i in range(128):
                         print("-", end="")
+                    if seed > 2**32 -1 or seed < (2**32 * -1) + 1:
+                        seed = 0
                     print("\nUsed seed ", seed)
                     print("Used temperature seed ", tempseed)
                     print("Format it using run noisegen <seed> if you want to use the seed")
                 else:
-                    print("Seed must be under 2550 or end the command with --overide-seed-limit")
+                    print("Seed must be under 2550 and over 0 or end the command with --overide-seed-limit")
                     print("WARNING: overriding the seed limit can lead to unexpected results such as stretched terrain seeds or crashing PyggybackOS")
             else:
                 print(f"Unkown microapp: {MATR}")
