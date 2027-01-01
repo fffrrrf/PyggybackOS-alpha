@@ -1,4 +1,5 @@
-1. Humidity for the noise generator to make more biome variety
-2. Forest cover for the noise generator to make even more biome variety
+1. More microapps
+2. More misc commands
 3. Commands that use time
-4. Add directories
+4. Networking commands?
+5. Add directories

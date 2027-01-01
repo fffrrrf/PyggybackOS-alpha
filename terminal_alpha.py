@@ -19,7 +19,7 @@ temp3 = ""
 text = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!£$%^&*()-_+=[];:'@#~/?.>,<`¬"
 folder = os.path.expanduser("~/Documents/pyggylogs")
 os.makedirs(folder, exist_ok=True)
-vers = "alpha_0.36_1"
+vers = "alpha_0.36_2"
 blue = "\033[38;2;55;118;171m"
 yellow = "\033[38;2;255;212;59m"
 white = "\033[0m"
@@ -256,8 +256,10 @@ while True:
                 except ValueError:
                     print("Seed was not an integer")
                 tempseed = random.randint(1,2550)
+                othertempseed = random.randint(1,2550)
                 if seed < 2550 or overlim:
-                    noise_gen.generate(seed, 0, tempseed)
+                    gen = 64
+                    noise_gen.generate(seed, gen, tempseed, othertempseed)
                     for i in range(128):
                         print("-", end="")
                     print("\nUsed seed ", seed)
@@ -286,6 +288,7 @@ while True:
                     key = msvcrt.getch()
                     break
     elif cmd[0] == "diskinf":
+        #will learn to format this soon
         print(psutil.disk_io_counters())
         print(psutil.disk_partitions())
         print(psutil.disk_usage("/"))
